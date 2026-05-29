@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题目详情 - 编程挑战社区</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">🧑‍💻 编程挑战社区</a></h1>
+            <div id="user-info">
+                <span id="current-user">请先注册/登录</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="full-width">
+            <div class="card" id="problem-detail">
+                <div class="loading">加载中...</div>
+            </div>
+
+            <div class="card">
+                <h3>💡 提交你的解法</h3>
+                <div class="form-group">
+                    <label>解法描述</label>
+                    <textarea id="solution-description" rows="3" placeholder="描述你的解题思路..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>编程语言</label>
+                    <select id="solution-language">
+                        <option value="Go">Go</option>
+                        <option value="Python">Python</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Java">Java</option>
+                        <option value="C++">C++</option>
+                        <option value="Rust">Rust</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>代码片段</label>
+                    <textarea id="solution-code" rows="8" placeholder="粘贴你的代码..."></textarea>
+                </div>
+                <button class="btn-primary" onclick="submitSolution()">提交解法</button>
+            </div>
+
+            <div class="card">
+                <h3>🏆 所有解法（按投票数排序）</h3>
+                <div id="solutions-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        loadProblemDetail();
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编程挑战社区</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🧑‍💻 编程挑战社区</h1>
+            <div id="user-info">
+                <span id="current-user">请先注册/登录</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="sidebar">
+            <div class="card">
+                <h3>用户注册</h3>
+                <div id="register-form">
+                    <input type="text" id="nickname-input" placeholder="输入昵称">
+                    <button onclick="register()">注册/登录</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>发布题目</h3>
+                <button class="btn-primary" onclick="showCreateProblemModal()">+ 新题目</button>
+            </div>
+
+            <div class="card">
+                <h3>成员列表</h3>
+                <div id="members-list"></div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="card">
+                <h2>📝 题目列表</h2>
+                <div id="problems-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="create-problem-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('create-problem-modal')">&times;</span>
+            <h2>发布新题目</h2>
+            <div class="form-group">
+                <label>标题</label>
+                <input type="text" id="problem-title">
+            </div>
+            <div class="form-group">
+                <label>描述</label>
+                <textarea id="problem-description" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>难度</label>
+                <select id="problem-difficulty">
+                    <option value="简单">简单</option>
+                    <option value="中等">中等</option>
+                    <option value="困难">困难</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>标签（逗号分隔）</label>
+                <input type="text" id="problem-tags" placeholder="如：数组, 动态规划">
+            </div>
+            <button class="btn-primary" onclick="createProblem()">发布</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
